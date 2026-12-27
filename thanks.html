@@ -1,25 +1,25 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Thank You — PinForge AI</title>
   <meta name="description" content="Thanks for reaching out to PinForge AI."/>
-  <link rel="canonical" href="https://pinforgeai.site/thanks.html"/>
+  <link rel="canonical" href="https://www.pinforgeai.site/thanks.html"/>
   <meta name="robots" content="noindex, follow"/>
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
   <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
   <link rel="manifest" href="manifest.json"/>
-  <meta name="theme-color" content="#e11d48"/>
+  <meta name="theme-color" content="#064e3b"/>
   <link rel="stylesheet" href="style.css"/>
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to content</a>
 <nav class="nav" role="navigation" aria-label="Main navigation">
   <div class="nav-inner">
-    <a href="index.html" class="nav-logo" aria-label="PinForge AI Home"><div class="nav-logo-icon"><img src="logo.jpg" alt="PinForge AI logo" /></div><span class="nav-logo-text">PinForge <span>AI</span></span></a>
+    <a href="index.html" class="nav-logo" aria-label="PinForge AI Home"><div class="nav-logo-icon">P</div><span class="nav-logo-text">PinForge <span>AI</span></span></a>
     <div class="nav-links"><a href="features.html">Features</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></div>
-    <div class="nav-actions"><button class="nav-theme-btn" data-theme-toggle data-theme-icon="☀️" aria-label="Toggle theme">☀️</button><a href="https://pinforge-affliate-software.onrender.com/auth/login" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">Log in</a><a href="https://pinforge-affliate-software.onrender.com/auth/login" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Get started</a></div>
+    <div class="nav-actions"><a href="https://pinforge-affliate-software.vercel.app/auth/login" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">Log in</a><a href="https://pinforge-affliate-software.vercel.app/auth/signup" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Start free beta</a></div>
   </div>
 </nav>
 
@@ -29,9 +29,10 @@
     <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
   </div>
   <h1 id="thanksHeading">You're all set!</h1>
-  <p class="lead" id="thanksBody">Thanks — we've received it and will be in touch soon.</p>
+  <p class="lead" id="thanksBody">Thanks — we have received it and will review it as capacity allows.</p>
   <div class="simple-page-actions">
-    <a href="index.html" class="btn btn-primary btn-lg">← Return home</a>
+    <a href="https://pinforge-affliate-software.vercel.app/auth/signup" class="btn btn-primary btn-lg" target="_blank" rel="noopener">Start free beta</a>
+    <a href="index.html" class="btn btn-ghost btn-lg">← Return home</a>
   </div>
 </section>
 </main>
@@ -50,14 +51,13 @@
 </footer>
 
 <script src="script.js"></script>
-<script src="chatbot.js"></script>
 <script>
   var params = new URLSearchParams(window.location.search);
   var type = params.get('type');
   var messages = {
-    contact: { h: "Message sent!", b: "Thanks for reaching out — we'll reply to your email within 24 hours." },
-    waitlist: { h: "You're on the list!", b: "We'll email you the moment early access opens. No spam, ever." },
-    newsletter: { h: "Subscribed!", b: "You'll get AliExpress affiliate + Pinterest tips and PinForge AI launch updates in your inbox." }
+    contact: { h: "Message sent!", b: "Thanks for reaching out. We will review your message as capacity allows and cannot promise a reply by a particular time." },
+    waitlist: { h: "The free beta is already live", b: "There is no need to wait for an invitation. Create a free beta account to get started." },
+    newsletter: { h: "Thanks for your interest", b: "The PinForge AI free beta is live now. Create a free account to try Google sign-in, Pinterest OAuth, manual AliExpress tracking links, and manual approval." }
   };
   var m = messages[type];
   if (m) {

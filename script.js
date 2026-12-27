@@ -9,9 +9,7 @@
 const THEME_KEY = 'pinforge-theme';
 
 function initTheme() {
-  const saved = localStorage.getItem(THEME_KEY);
-  const prefer = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-  const theme = saved || prefer;
+  const theme = 'light';
   document.documentElement.setAttribute('data-theme', theme);
   updateThemeIcons(theme);
 }
@@ -72,7 +70,7 @@ function initNav() {
   if (nav) {
     window.addEventListener('scroll', () => {
       nav.style.borderBottomColor = window.scrollY > 20
-        ? 'rgba(225,29,72,.25)' : 'rgba(255,255,255,.06)';
+        ? 'rgba(6,78,59,.28)' : 'rgba(6,78,59,.09)';
     }, { passive: true });
   }
 }
@@ -288,49 +286,6 @@ function initKeyboardNav() {
   });
 }
 
-/* ── Exit-intent waitlist popup ─────────────────────────── */
-function initExitIntent() {
-  var skipPages = ['waitlist.html', 'coming-soon.html', 'thanks.html'];
-  var path = window.location.pathname.split('/').pop() || 'index.html';
-  if (skipPages.indexOf(path) !== -1) return;
-  if (sessionStorage.getItem('pf_exit_shown')) return;
-
-  var triggered = false;
-  function show() {
-    if (triggered) return;
-    triggered = true;
-    sessionStorage.setItem('pf_exit_shown', '1');
-
-    var overlay = document.createElement('div');
-    overlay.setAttribute('role', 'dialog');
-    overlay.setAttribute('aria-modal', 'true');
-    overlay.setAttribute('aria-labelledby', 'exitIntentTitle');
-    overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);z-index:9999;display:flex;align-items:center;justify-content:center;padding:1.5rem;animation:fadeIn .25s ease';
-
-    var box = document.createElement('div');
-    box.className = 'card card-glass';
-    box.style.cssText = 'max-width:420px;width:100%;text-align:center;padding:2.25rem 2rem;position:relative;animation:scaleIn .3s ease';
-    box.innerHTML =
-      '<button aria-label="Close" id="exitIntentClose" style="position:absolute;top:.75rem;right:.75rem;background:none;border:none;color:var(--text-dim);font-size:1.25rem;cursor:pointer;line-height:1;padding:.25rem">✕</button>' +
-      '<div style="font-size:2rem;margin-bottom:.75rem" aria-hidden="true">💰</div>' +
-      '<h3 id="exitIntentTitle" style="font-size:1.25rem;margin-bottom:.5rem">Don\'t leave your commissions on the table</h3>' +
-      '<p style="color:var(--text-muted);font-size:.9375rem;margin-bottom:1.5rem;line-height:1.6">Your AliExpress affiliate links could be earning USD on Pinterest — automatically. Join the waitlist and be first in line when early access opens.</p>' +
-      '<a href="waitlist.html" class="btn btn-primary" style="width:100%">Start earning on autopilot</a>';
-
-    overlay.appendChild(box);
-    document.body.appendChild(overlay);
-
-    function close() { overlay.remove(); }
-    document.getElementById('exitIntentClose').addEventListener('click', close);
-    overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
-    document.addEventListener('keydown', function esc(e) { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', esc); } });
-  }
-
-  document.addEventListener('mouseout', function (e) {
-    if (!e.relatedTarget && e.clientY < 10) show();
-  });
-}
-
 /* ── Init all ────────────────────────────────────────────── */
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
@@ -344,7 +299,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initSmoothScroll();
   initCopyBtns();
   initKeyboardNav();
-  initExitIntent();
 
   // Theme toggle buttons
   document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
