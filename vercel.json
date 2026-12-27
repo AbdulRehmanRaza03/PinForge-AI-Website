@@ -7,5 +7,27 @@
     "api/chat.js": {
       "maxDuration": 30
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/privacy",
+      "destination": "/privacy-policy",
+      "permanent": true
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms-of-service",
+      "permanent": true
+    },
+    {
+      "source": "/signup",
+      "destination": "https://pinforge-affliate-software.vercel.app/auth/signup",
+      "permanent": false
+    },
+    {
+      "source": "/login",
+      "destination": "https://pinforge-affliate-software.vercel.app/auth/login",
+      "permanent": false
+    }
+  ]
 }
